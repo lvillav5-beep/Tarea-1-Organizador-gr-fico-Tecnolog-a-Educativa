@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Evolución de la Tecnología Educativa y de la Web — Organizador gráfico</title>
+<style>
+  :root{
+    --navy:#0E2C45; --navy2:#16405f; --amber:#F5A800; --amber-soft:#FFF4D6;
+    --teal:#1B8A8F; --teal-soft:#DDF1F1; --blue:#4A6DA7; --blue-soft:#E6ECF7;
+    --orange:#D98A00; --orange-soft:#FDEBC8; --ink:#1b2733; --muted:#5b6b7a; --line:#c9d3dd; --paper:#ffffff; --grey:#F3F6F9;
+    --violet:#6B4C9A; --violet-soft:#ECE6F5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff}
+  body{width:1700px;font-family:"Inter","Open Sans","DejaVu Sans",Arial,sans-serif;color:var(--ink);font-size:13px;line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet{width:1700px;background:#fff;position:relative}
+  .topbar{height:9px;background:var(--amber)}
+  header{background:var(--navy);color:#fff;padding:20px 38px 18px;display:flex;justify-content:space-between;align-items:flex-end}
+  header h1{font-size:34px;font-weight:800;letter-spacing:-.4px;line-height:1.1}
+  header .sub{margin-top:9px;color:var(--amber);font-size:13.5px;font-weight:500}
+  header .uni{text-align:right}
+  header .uni b{display:block;font-size:20px;font-weight:800;letter-spacing:.5px}
+  header .uni span{color:var(--amber);font-size:13px}
+  main{padding:12px 38px 8px}
+
+  /* nodo central */
+  .center{display:flex;justify-content:center}
+  .center .box{background:var(--amber);border:3px solid var(--navy);border-radius:20px;padding:11px 44px;text-align:center;max-width:1100px}
+  .center .box h2{font-size:21px;font-weight:800;color:var(--navy);letter-spacing:.2px}
+  .center .box p{font-size:13px;color:var(--navy);margin-top:3px;font-weight:500}
+  .stem{height:16px;width:3px;background:var(--navy);margin:0 auto}
+  .rail{position:relative;height:3px;background:var(--navy);margin:0 calc(12.5% - 9px)}
+  .legend{display:flex;justify-content:center;gap:22px;margin:9px 0 2px;font-size:11.5px;color:var(--muted)}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .legend .arr{font-weight:800;color:var(--navy);margin-right:5px}
+
+  .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:16px;position:relative}
+  .cols::before{content:"";position:absolute;top:-16px;left:calc((100% - 54px)/8);right:calc((100% - 54px)/8);height:3px;background:var(--navy)}
+  .col{position:relative}
+  .col::before{content:"";position:absolute;top:-16px;left:50%;width:3px;height:16px;background:var(--navy);transform:translateX(-50%)}
+  .chead{background:var(--navy);color:#fff;border-radius:6px;padding:9px 12px;display:flex;align-items:center;gap:11px}
+  .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--amber);color:var(--navy);font-weight:800;font-size:17px;display:grid;place-items:center}
+  .chead b{font-size:16px;letter-spacing:.2px;display:block;line-height:1.1}
+  .chead small{color:var(--amber);font-style:italic;font-size:11.5px}
+
+  .card{border-radius:6px;overflow:hidden;margin-top:9px;border:1px solid var(--line)}
+  .card .t{padding:6px 11px;font-weight:800;font-size:13px;color:#fff;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+  .card .t em{font-weight:500;font-style:italic;font-size:11px;opacity:.95}
+  .card .b{padding:7px 11px 8px;font-size:12.3px}
+  .card .b p{margin-bottom:3px}
+  .card .b p:last-child{margin-bottom:0}
+  b.k{color:var(--navy);font-weight:800}
+  .c-classic .t{background:var(--navy2)} .c-classic .b{background:var(--blue-soft)}
+  .c-bridge .t{background:var(--violet)} .c-bridge .b{background:var(--violet-soft)}
+  .c-contemp .t{background:var(--teal)} .c-contemp .b{background:var(--teal-soft)}
+  .c-w1 .t{background:var(--blue)} .c-w1 .b{background:var(--blue-soft)}
+  .c-w2 .t{background:var(--teal)} .c-w2 .b{background:var(--teal-soft)}
+  .c-w3 .t{background:var(--orange)} .c-w3 .b{background:var(--orange-soft)}
+  .c-pe .t{background:var(--navy2)} .c-pe .b{background:var(--amber-soft)}
+  .key{background:var(--navy);color:#fff;border-radius:6px;padding:9px 12px;margin-top:9px}
+  .key h4{color:var(--amber);font-size:11.5px;letter-spacing:.6px;margin-bottom:3px}
+  .key p{font-size:12.3px}
+  .key.integ{background:var(--amber);color:var(--navy)}
+  .key.integ h4{color:var(--navy)}
+
+  .arrow{display:flex;flex-direction:column;align-items:center;margin:3px 0 0;color:var(--muted);font-size:10.5px;font-style:italic;font-weight:500}
+  .arrow svg{display:block;margin-top:1px}
+  .arrow.tight{margin-top:2px}
+
+  /* línea histórica */
+  .tl{position:relative;margin-top:9px;padding-left:0}
+  .tl::before{content:"";position:absolute;left:21px;top:20px;bottom:36px;width:3px;background:repeating-linear-gradient(to bottom,var(--amber) 0 7px,transparent 7px 11px)}
+  .node{display:flex;gap:9px;align-items:stretch;margin-bottom:7px;position:relative}
+  .ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--navy);display:grid;place-items:center;align-self:center;position:relative;z-index:1;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+  .ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .node .tx{flex:1;border:1px solid var(--line);border-radius:6px;padding:5px 10px 6px;background:var(--grey)}
+  .node .tx b{display:block;font-size:12.6px;color:var(--navy);font-weight:800}
+  .node .tx span{font-size:12px;color:#34475a}
+  .n-web1 .ic{background:var(--blue)} .n-web1 .tx{background:var(--blue-soft)}
+  .n-web2 .ic{background:var(--teal)} .n-web2 .tx{background:var(--teal-soft)}
+  .n-web3 .ic{background:var(--orange)} .n-web3 .tx{background:var(--orange-soft);border-color:var(--orange)}
+  .note{font-size:10.8px;color:var(--muted);font-style:italic;line-height:1.3;margin-top:2px}
+
+  /* reflexión y recomendaciones */
+  .reflect{margin-top:16px;border:2px solid var(--navy);border-radius:10px;overflow:hidden}
+  .reflect .rh{background:var(--navy);color:#fff;padding:8px 16px;display:flex;align-items:center;gap:12px}
+  .reflect .rh .num{background:var(--amber)}
+  .reflect .rh b{font-size:15.5px;letter-spacing:.2px}
+  .reflect .rh small{color:var(--amber);font-style:italic;font-size:12px}
+  .rbody{display:grid;grid-template-columns:330px 1fr;gap:0}
+  .rl{background:var(--amber-soft);padding:12px 16px;border-right:2px solid var(--navy)}
+  .rl h4{font-size:11.5px;letter-spacing:.6px;color:var(--navy);margin-bottom:4px}
+  .rl p{font-size:12.4px}
+  .rr{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .rec{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);display:flex;gap:10px;align-items:flex-start;background:#fff}
+  .rec:nth-child(3n){border-right:none}
+  .rec:nth-last-child(-n+3){border-bottom:none}
+  .rec .n{flex:none;width:25px;height:25px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;margin-top:1px}
+  .rec p{font-size:12.3px}
+  .rec p b{color:var(--navy);font-weight:800}
+  .rec cite{display:block;font-style:normal;color:var(--teal);font-size:11.3px;margin-top:1px;font-weight:600}
+
+  /* relaciones */
+  .rels{display:grid;grid-template-columns:150px repeat(4,1fr);gap:0;margin-top:16px;align-items:stretch}
+  .rels .lab{background:var(--navy);color:var(--amber);font-weight:800;font-size:15.5px;display:grid;place-items:center;text-align:center;border-radius:6px 0 0 6px;padding:8px;letter-spacing:.4px}
+  .rels .r{border:1.5px solid var(--navy);border-left:none;background:var(--grey);padding:9px 14px 9px 14px;font-size:12.3px;position:relative}
+  .rels .r:last-child{border-radius:0 6px 6px 0}
+  .rels .r b{color:var(--navy);font-weight:800}
+  .rels .r + .r::before{content:"";position:absolute;left:-1px;top:50%;width:0;height:0;border-left:11px solid var(--amber);border-top:10px solid transparent;border-bottom:10px solid transparent;transform:translate(-100%,-50%)}
+  .rels .r:nth-child(2)::before{display:none}
+  .rels .r small{display:block;color:var(--teal);font-weight:600;font-size:11.3px;margin-top:2px}
+
+  /* referencias */
+  .refs{margin-top:16px;border-top:4px solid var(--navy)}
+  .refs .rt{background:var(--navy);color:#fff;padding:6px 14px;display:flex;justify-content:space-between;align-items:baseline}
+  .refs .rt b{font-size:13.5px;letter-spacing:.4px}
+  .refs .rt span{color:var(--amber);font-style:italic;font-size:11.5px}
+  .refcols{columns:3;column-gap:26px;padding:9px 6px 12px;font-size:10.4px;line-height:1.34;color:#25323f}
+  .refcols p{padding-left:18px;text-indent:-18px;margin-bottom:5px;break-inside:avoid;word-break:break-word}
+  .foot{padding:6px 38px 12px;font-size:10.5px;color:var(--muted);display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <main>
+    <div class="center"><div class="box">
+      <h2>TECNOLOGÍA EDUCATIVA: de los medios impresos a la Web 3.0 y la IA</h2>
+      <p>Pregunta guía: ¿tecnología para qué, para quién y en qué términos? (UNESCO, 2023)</p>
+    </div></div>
+    <div class="stem"></div>
+
+    <div class="cols">
+
+      <!-- 1 DEFINICIONES -->
+      <section class="col">
+        <div class="chead"><div class="num">1</div><div><b>DEFINICIONES</b><small>clásica vs. contemporánea</small></div></div>
+
+        <div class="card c-classic">
+          <div class="t">CLÁSICA <em>medios y recursos (tradición AECT)</em></div>
+          <div class="b">
+            <p><b class="k">Concepción:</b> la tecnología como medios y recursos al servicio de la instrucción.</p>
+            <p><b class="k">Epistemología:</b> el conocimiento es contenido que el docente transmite y que se mide (Januszewski & Molenda, 2008).</p>
+            <p><b class="k">Función:</b> transmitir, reforzar y evaluar.</p>
+          </div>
+        </div>
+
+        <div class="arrow"><span>se amplía con</span><svg width="16" height="14" viewBox="0 0 16 14"><path d="M8 14 L0 3 H5 V0 H11 V3 H16Z" fill="#F5A800"/></svg></div>
+
+        <div class="card c-bridge">
+          <div class="t">PUENTE <em>AECT, 2008</em></div>
+          <div class="b">
+            <p>Estudio y práctica <b class="k">ética</b> de facilitar el aprendizaje y mejorar el desempeño mediante procesos y recursos tecnológicos apropiados (Januszewski & Molenda, 2008).</p>
+          </div>
+        </div>
+
+        <div class="arrow"><span>evoluciona a</span><svg width="16" height="14" viewBox="0 0 16 14"><path d="M8 14 L0 3 H5 V0 H11 V3 H16Z" fill="#F5A800"/></svg></div>
+
+        <div class="card c-contemp">
+          <div class="t">CONTEMPORÁNEA <em>sociotécnica (Selwyn, 2022)</em></div>
+          <div class="b">
+            <p><b class="k">Concepción:</b> práctica social no neutral, moldeada por intereses, plataformas, datos y algoritmos (Selwyn, 2022; Williamson & Eynon, 2020).</p>
+            <p><b class="k">Epistemología:</b> el conocimiento se coconstruye y es situado (lectura propia).</p>
+            <p><b class="k">Función:</b> mediar, personalizar e incluir, con evidencia.</p>
+          </div>
+        </div>
+
+        <div class="key">
+          <h4>CONCEPTO CLAVE</h4>
+          <p>Una tecnología se justifica si es apropiada, equitativa, escalable y sostenible, y si complementa, no sustituye, la interacción con el docente (UNESCO, 2023).</p>
+        </div>
+      </section>
+
+      <!-- 2 LÍNEA HISTÓRICA -->
+      <section class="col">
+        <div class="chead"><div class="num">2</div><div><b>LÍNEA HISTÓRICA</b><small>de los medios impresos a la Web 3.0</small></div></div>
+        <div class="tl">
+          <div class="node"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h7a1 1 0 0 1 1 1v13a2 2 0 0 0-2-2H4z"/><path d="M20 5h-7a1 1 0 0 0-1 1v13a2 2 0 0 1 2-2h6z"/></svg></div><div class="tx"><b>Hasta s. XIX · Medios impresos</b><span>libro de texto, pizarra</span></div></div>
+          <div class="node"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></div><div class="tx"><b>1920–1950 · Audiovisuales</b><span>cine, radio, proyecciones</span></div></div>
+          <div class="node"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M8 21h8M9 3l3 3 3-3"/></svg></div><div class="tx"><b>1950–1970 · Enseñanza programada y TV</b><span>máquinas de enseñar; conductismo</span></div></div>
+          <div class="node"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M2 19h20l-2-4H4z"/></svg></div><div class="tx"><b>1980–1990 · Computadora</b><span>software educativo; constructivismo</span></div></div>
+          <div class="node n-web1"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></div><div class="tx"><b>1990–2004 · Web 1.0</b><span>acceso a información, correo, primeros LMS</span></div></div>
+          <div class="node n-web2"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M2 19c0-3.3 2.7-5 6-5s6 1.7 6 5M14 19c0-2.4 1.6-4 4-4s4 1.6 4 4"/></svg></div><div class="tx"><b>2005–2019 · Web 2.0</b><span>redes, blogs, wikis, Moodle, MOOC; conectivismo</span></div></div>
+          <div class="node n-web3"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="2"/><circle cx="9.5" cy="13" r="1.2"/><circle cx="14.5" cy="13" r="1.2"/><path d="M12 8V4M12 4h.01M9 17h6M3 12v3M21 12v3"/></svg></div><div class="tx"><b>2020–hoy · Web 3.0 e IA</b><span>enseñanza remota de emergencia (Hodges et al., 2020); IA generativa desde fines de 2022 (Miao & Holmes, 2023)</span></div></div>
+        </div>
+        <p class="note">Periodización orientativa, elaboración propia a partir de Selwyn (2022), Williamson y Eynon (2020) y Hodges et al. (2020). Las fechas son aproximadas y las etapas se solapan: una nueva no reemplaza a las anteriores.</p>
+      </section>
+
+      <!-- 3 PROGRESIÓN WEB -->
+      <section class="col">
+        <div class="chead"><div class="num">3</div><div><b>PROGRESIÓN DE LA WEB</b><small>Web 1.0 → 2.0 → 3.0</small></div></div>
+
+        <div class="card c-w1">
+          <div class="t">WEB 1.0 <em>≈1990–2004 · lectura</em></div>
+          <div class="b">
+            <p><b class="k">Usuario:</b> consumidor de contenido.</p>
+            <p><b class="k">Didáctica:</b> transmisiva; contenido estático.</p>
+            <p><b class="k">Ejemplo:</b> sitios institucionales, correo, primeros LMS.</p>
+            <p><b class="k">Ventaja:</b> acceso amplio a la información.</p>
+            <p><b class="k">Reto:</b> poca interacción.</p>
+          </div>
+        </div>
+        <div class="arrow tight"><span>+ participación</span><svg width="16" height="14" viewBox="0 0 16 14"><path d="M8 14 L0 3 H5 V0 H11 V3 H16Z" fill="#F5A800"/></svg></div>
+
+        <div class="card c-w2">
+          <div class="t">WEB 2.0 <em>≈2005–2019 · participación</em></div>
+          <div class="b">
+            <p><b class="k">Usuario:</b> participante y creador; la web como plataforma e inteligencia colectiva (O’Reilly, 2005).</p>
+            <p><b class="k">Didáctica:</b> colaborativa, en comunidad y en línea (Greenhow et al., 2022).</p>
+            <p><b class="k">Ejemplo:</b> blogs, wikis, Moodle.</p>
+            <p><b class="k">Ventaja:</b> coautoría y comunidad.</p>
+            <p><b class="k">Reto:</b> privacidad, brecha digital y calidad del diseño en línea (Hodges et al., 2020).</p>
+          </div>
+        </div>
+        <div class="arrow tight"><span>+ personalización</span><svg width="16" height="14" viewBox="0 0 16 14"><path d="M8 14 L0 3 H5 V0 H11 V3 H16Z" fill="#F5A800"/></svg></div>
+
+        <div class="card c-w3">
+          <div class="t">WEB 3.0 <em>2020 → · personalización</em></div>
+          <div class="b">
+            <p><b class="k">Usuario:</b> interactúa con sistemas adaptativos y agentes de IA (Holmes & Tuomi, 2022).</p>
+            <p><b class="k">Didáctica:</b> personalizada e inmersiva (Acikgul Firat & Firat, 2021).</p>
+            <p><b class="k">Ejemplo:</b> tutores inteligentes, RA/RV, web semántica.</p>
+            <p><b class="k">Ventaja:</b> rutas adaptadas y simulaciones.</p>
+            <p><b class="k">Reto:</b> sesgos y privacidad de datos.</p>
+          </div>
+        </div>
+        <p class="note">Aquí «Web 3.0» designa la web semántica e inteligente aplicada a la educación; no equivale a «Web3» (blockchain).</p>
+      </section>
+
+      <!-- 4 CONEXIONES -->
+      <section class="col">
+        <div class="chead"><div class="num">4</div><div><b>CONEXIONES PEDAGÓGICAS</b><small>IA · inclusión · ética digital</small></div></div>
+
+        <div class="card c-pe">
+          <div class="t">IA generativa <em>Web 3.0 → IA</em></div>
+          <div class="b">
+            <p><b class="k">Enfoque:</b> es generativa y social, pero opaca e inestable; obliga a repensar el TPACK (Mishra et al., 2023).</p>
+            <p><b class="k">Ejemplo:</b> tutores inteligentes; la personalización es el uso más frecuente en educación superior (Bond et al., 2024).</p>
+            <p><b class="k">Reto:</b> validar y verificar lo que produce (Miao & Holmes, 2023).</p>
+          </div>
+        </div>
+        <div class="card c-pe">
+          <div class="t">Aprendizaje inclusivo <em>Web 2.0 → 3.0</em></div>
+          <div class="b">
+            <p><b class="k">Enfoque:</b> Diseño Universal para el Aprendizaje: múltiples formas de implicación, representación y expresión (CAST, 2024).</p>
+            <p><b class="k">Ejemplo:</b> subtítulos, lectores de pantalla, formatos alternativos.</p>
+            <p><b class="k">Reto:</b> acceso desigual a la conectividad (UNESCO, 2023).</p>
+          </div>
+        </div>
+        <div class="card c-pe">
+          <div class="t">Ética digital <em>transversal 1.0 → 3.0</em></div>
+          <div class="b">
+            <p><b class="k">Enfoque:</b> equidad, rendición de cuentas, transparencia, sesgo, autonomía e inclusión (Holmes et al., 2022).</p>
+            <p><b class="k">Ejemplo:</b> consentimiento informado sobre el uso de datos.</p>
+            <p><b class="k">Reto:</b> solo el 16 % de los países garantiza por ley la privacidad de datos en educación (UNESCO, 2023); intereses comerciales sobre los datos (Williamson & Eynon, 2020).</p>
+          </div>
+        </div>
+        <div class="key integ">
+          <h4>MARCO INTEGRADOR</h4>
+          <p>TPACK + marcos de competencia digital docente, como DigCompEdu (Cabero-Almenara et al., 2020) + competencias docentes en IA: 15 competencias, 5 dimensiones, 3 niveles (Miao & Cukurova, 2024).</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- REFLEXIÓN Y RECOMENDACIONES -->
+    <section class="reflect">
+      <div class="rh"><div class="num">5</div><b>REFLEXIÓN CRÍTICA Y RECOMENDACIONES PARA USAR LA IA EN EDUCACIÓN</b><small>de la conexión teórica a la práctica docente</small></div>
+      <div class="rbody">
+        <div class="rl">
+          <h4>REFLEXIÓN PROPIA</h4>
+          <p>Cada ola tecnológica prometió transformar la educación, pero la evidencia sobre su impacto sigue siendo limitada (UNESCO, 2023). La IA generativa multiplica ambas posibilidades: puede personalizar y ampliar el acceso, o amplificar sesgos y brechas. Por eso exige más criterio pedagógico, no menos.</p>
+        </div>
+        <div class="rr">
+          <div class="rec"><div class="n">1</div><p><b>Empezar por el objetivo de aprendizaje,</b> no por la herramienta.<cite>UNESCO, 2023</cite></p></div>
+          <div class="rec"><div class="n">2</div><p><b>Mantener lo humano al centro:</b> la IA apoya la decisión del docente, no la reemplaza.<cite>Miao & Holmes, 2023</cite></p></div>
+          <div class="rec"><div class="n">3</div><p><b>Validar y verificar:</b> probar la herramienta antes de usarla, contrastar sus resultados y declarar su uso.<cite>Miao & Holmes, 2023; Mishra et al., 2023</cite></p></div>
+          <div class="rec"><div class="n">4</div><p><b>Proteger datos y edades:</b> no ingresar datos personales del estudiantado; considerar un mínimo de 13 años.<cite>Miao & Holmes, 2023</cite></p></div>
+          <div class="rec"><div class="n">5</div><p><b>Diseñar para todos y revisar sesgos:</b> DUA, accesibilidad y análisis ético.<cite>CAST, 2024; Holmes et al., 2022</cite></p></div>
+          <div class="rec"><div class="n">6</div><p><b>Formar al docente</b> de forma progresiva: adquirir, profundizar y crear.<cite>Miao & Cukurova, 2024</cite></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RELACIONES CLAVE -->
+    <section class="rels">
+      <div class="lab">RELACIONES<br>CLAVE</div>
+      <div class="r"><b>Clásica → contemporánea:</b> de transmitir contenidos a mediar el aprendizaje, y de preguntar «¿funciona?» a «¿en qué términos y para quién?».<small>Selwyn, 2022; UNESCO, 2023</small></div>
+      <div class="r"><b>Web 1.0 → 2.0 → 3.0:</b> leer, participar y personalizar; cada etapa conserva rasgos de la anterior.<small>O’Reilly, 2005; Acikgul Firat & Firat, 2021</small></div>
+      <div class="r"><b>Cada reto orienta la etapa siguiente:</b> poca interacción (1.0) → privacidad y brecha (2.0) → sesgos y datos (3.0) → ética transversal.<small>Hodges et al., 2020; Holmes et al., 2022</small></div>
+      <div class="r"><b>Web 3.0 → IA → inclusión y ética:</b> más datos e inteligencia exigen más criterio docente y mejor diseño.<small>UNESCO, 2023; Miao & Cukurova, 2024</small></div>
+    </section>
+
+    <!-- REFERENCIAS -->
+    <section class="refs">
+      <div class="rt"><b>REFERENCIAS (APA 7)</b><span>Fuentes fundacionales: Januszewski y Molenda (2008) y O’Reilly (2005). Las otras 14 son de 2020 a 2024.</span></div>
+      <div class="refcols">
+        <p>Acikgul Firat, E., & Firat, S. (2021). Web 3.0 in learning environments: A systematic review. <i>Turkish Online Journal of Distance Education, 22</i>(1), 148–169. https://doi.org/10.17718/tojde.849898</p>
+        <p>Bond, M., Khosravi, H., De Laat, M., Bergdahl, N., Negrea, V., Oxley, E., Pham, P., Chong, S. W., & Siemens, G. (2024). A meta systematic review of artificial intelligence in higher education: A call for increased ethics, collaboration, and rigour. <i>International Journal of Educational Technology in Higher Education, 21</i>, Artículo 4. https://doi.org/10.1186/s41239-023-00436-z</p>
+        <p>Cabero-Almenara, J., Barroso-Osuna, J., Palacios-Rodríguez, A., & Llorente-Cejudo, C. (2020). Marcos de competencias digitales para docentes universitarios: Su evaluación a través del coeficiente competencia experta. <i>Revista Electrónica Interuniversitaria de Formación del Profesorado, 23</i>(3), 17–34. https://doi.org/10.6018/reifop.414501</p>
+        <p>CAST. (2024). <i>Universal Design for Learning guidelines</i> (Versión 3.0) [Organizador gráfico]. https://udlguidelines.cast.org</p>
+        <p>Greenhow, C., Graham, C. R., & Koehler, M. J. (2022). Foundations of online learning: Challenges and opportunities. <i>Educational Psychologist, 57</i>(3), 131–147. https://doi.org/10.1080/00461520.2022.2090364</p>
+        <p>Hodges, C., Moore, S., Lockee, B., Trust, T., & Bond, A. (2020, 27 de marzo). The difference between emergency remote teaching and online learning. <i>EDUCAUSE Review</i>. https://er.educause.edu/articles/2020/3/the-difference-between-emergency-remote-teaching-and-online-learning</p>
+        <p>Holmes, W., Porayska-Pomsta, K., Holstein, K., Sutherland, E., Baker, T., Shum, S. B., Santos, O. C., Rodrigo, M. T., Cukurova, M., Bittencourt, I. I., & Koedinger, K. R. (2022). Ethics of AI in education: Towards a community-wide framework. <i>International Journal of Artificial Intelligence in Education, 32</i>(3), 504–526. https://doi.org/10.1007/s40593-021-00239-1</p>
+        <p>Holmes, W., & Tuomi, I. (2022). State of the art and practice in AI in education. <i>European Journal of Education, 57</i>(4), 542–570. https://doi.org/10.1111/ejed.12533</p>
+        <p>Januszewski, A., & Molenda, M. (Eds.). (2008). <i>Educational technology: A definition with commentary</i>. Lawrence Erlbaum Associates.</p>
+        <p>Miao, F., & Cukurova, M. (2024). <i>AI competency framework for teachers</i>. UNESCO. https://doi.org/10.54675/ZJTE2084</p>
+        <p>Miao, F., & Holmes, W. (2023). <i>Guidance for generative AI in education and research</i>. UNESCO. https://doi.org/10.54675/EWZM9535</p>
+        <p>Mishra, P., Warr, M., & Islam, R. (2023). TPACK in the age of ChatGPT and generative AI. <i>Journal of Digital Learning in Teacher Education, 39</i>(4), 235–251. https://doi.org/10.1080/21532974.2023.2247480</p>
+        <p>O’Reilly, T. (2005, 30 de septiembre). <i>What is Web 2.0: Design patterns and business models for the next generation of software</i>. O’Reilly Media. https://www.oreilly.com/pub/a/web2/archive/what-is-web-20.html</p>
+        <p>Selwyn, N. (2022). <i>Education and technology: Key issues and debates</i> (3.ª ed.). Bloomsbury Academic.</p>
+        <p>UNESCO. (2023). <i>Global education monitoring report 2023: Technology in education: A tool on whose terms?</i> https://doi.org/10.54676/UZQV8501</p>
+        <p>Williamson, B., & Eynon, R. (2020). Historical threads, missing links, and future directions in AI in education. <i>Learning, Media and Technology, 45</i>(3), 223–235. https://doi.org/10.1080/17439884.2020.1798995</p>
+      </div>
+    </section>
+  </main>
+  <div class="foot"><span>Elaboración propia. Organizador gráfico en un único plano; las citas breves dentro del esquema remiten a la lista de referencias.</span><span>UNEMI Posgrados · Tecnología Educativa</span></div>
+</div>
+</body>
+</html>
